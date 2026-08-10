@@ -1,12 +1,12 @@
 ```
-  +-[ strands agents workshop ]----------------------------------------------+
-  |  hands-on . tools . hooks . steering . deploy . multi-agent . evals      |
+  +-[ strands agents dussault workshop ]--------------------------------------+
+  |  hands-on . tools . hooks . mcp . streaming . graphs . swarms . deploy   |
   |  2004 new england patriots dynasty — bedrock nova inference backbone     |
   +--------------------------------------------------------------------------+
 ```
 
 a hands-on workshop that builds "Dussault" — an AI agent named after the patriots.com
-writer — piece by piece across seven modules. themed around the 2004 world champion
+writer — piece by piece across eleven modules. themed around the 2004 world champion
 new england patriots. runs locally with ollama (free) or on AWS Bedrock Nova Pro.
 
 original workshop structure by [Morgan Willis](https://github.com/morganwillisAWS) at
@@ -21,7 +21,7 @@ we diverged the use case and patched model config for accounts enforcing
 [strands-agents](https://github.com/strands-agents/sdk-python) is an open-source Python SDK
 for building AI agents that can call tools, follow recipes, persist memory, and deploy
 serverlessly. it connects to any LLM backend — this workshop uses Amazon Nova Pro (via
-Bedrock) or Ollama (local, free). seven modules teach the SDK's core concepts by building
+Bedrock) or Ollama (local, free). eleven modules teach the SDK's core concepts by building
 one agent piece by piece.
 
 ---
@@ -30,8 +30,8 @@ one agent piece by piece.
 
 ```bash
 # 1. clone
-git clone https://github.com/chasko-labs/strands-agents-workshop.git
-cd strands-agents-workshop
+git clone https://github.com/chasko-labs/strands-agents-dussault-workshop.git
+cd strands-agents-dussault-workshop
 
 # 2. python environment
 python3 -m venv .venv && source .venv/bin/activate
@@ -65,14 +65,18 @@ python chat.py
 
 ```
 samples/
-  01-agent-loop-tools/    -- Dussault with roster/game/stat lookup tools
-  02-hooks/               -- analytics tracking hook, repeat-query detector
-  03-skills-steering/     -- dynasty debate skill + fact-check guardrail
-  04-session-managers/    -- persistent research sessions
-  05-deploy/              -- agentcore serverless deployment
-  06-multi-agent/         -- orchestrator + podcast research specialist
-  07-evals/              -- output quality + trajectory evaluation
-  shared/                 -- model_provider.py, patriots_data.py (datasets)
+  01-agent-loop-tools/       -- Dussault with roster/game/stat lookup tools
+  02-hooks/                  -- analytics tracking hook, repeat-query detector
+  03-skills-steering/        -- dynasty debate skill + fact-check guardrail
+  04-session-managers/       -- persistent research sessions
+  05-deploy/                 -- agentcore serverless deployment
+  06-multi-agent/            -- orchestrator + podcast research specialist
+  07-evals/                  -- output quality + trajectory evaluation
+  08-mcp-tools/              -- MCP stdio/http tool wiring, filtering, executor
+  09-callbacks-streaming/    -- async streaming, fastapi integration
+  10-graphs/                 -- DAG workflow orchestration
+  11-swarms/                 -- debugging swarm, mixed multi-agent patterns
+  shared/                    -- model_provider.py, patriots_data.py (datasets)
 ```
 
 | module | concept            | scenario                                                                                       |
@@ -84,6 +88,10 @@ samples/
 | 05     | deploy             | package Dussault as a serverless agentcore endpoint                                            |
 | 06     | multi-agent        | orchestrator delegates podcast questions to a specialist with episode search tools             |
 | 07     | evals              | output eval (is the response accurate?) + trajectory eval (did it follow lookup-before-claim?) |
+| 08     | mcp tools          | MCP stdio + HTTP servers, tool filtering, coding agent with MCP                                |
+| 09     | streaming          | callbacks, async streaming, FastAPI SSE integration                                            |
+| 10     | graphs             | DAG workflow orchestration — explicit node/edge execution order                                |
+| 11     | swarms             | autonomous agent handoff, debugging swarm, mixed patterns                                      |
 
 ---
 
@@ -164,7 +172,7 @@ cd samples/01-agent-loop-tools
 python chat.py
 ```
 
-both providers work identically for all seven modules. ollama is slower but free.
+both providers work identically for all eleven modules. ollama is slower but free.
 bedrock is faster with better tool-calling accuracy.
 
 ---
@@ -240,10 +248,12 @@ see [.kiro/](.kiro/) for the crew configuration used to build this workshop.
 
 ## attribution
 
-- morgan willis wrote the original workshop curriculum
+- morgan willis wrote the original workshop and course curricula
 - mike dussault's work at patriots.com is the quality standard for agent output
 - bryan chasko diverged the use case and authored the 2004 patriots datasets
+- modules 08-11 ported from bryan's [course walkthrough](https://github.com/chasko-labs/strands-agents-course) of morgan's [Building with Strands Course](https://github.com/aws-samples/sample-building-with-strands-course)
 - AWS/NFL Next Gen Stats partnership informs the architectural framing
 
-original repo: https://github.com/aws-samples/sample-strands-agents-hands-on-workshop
-license: MIT-0 (inherited from the original)
+original workshop: https://github.com/aws-samples/sample-strands-agents-hands-on-workshop
+original course: https://github.com/aws-samples/sample-building-with-strands-course
+license: MIT-0 (inherited from both originals)
